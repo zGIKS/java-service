@@ -3,9 +3,11 @@ spring:
     name: spring-template
   webflux:
     base-path: /
+  config:
+    import: optional:file:.env[.properties]
 
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
     context-path: /
 

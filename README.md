@@ -1,15 +1,15 @@
 # Spring Template
 
-Un proyecto Spring Boot con Swagger/OpenAPI y un endpoint REST simple.
+A Spring Boot project with Swagger/OpenAPI and a simple REST endpoint.
 
-## Características
+## Features
 
 - Spring Boot 3.2.0
-- REST API con Swagger/OpenAPI
-- Endpoint `hello-world` documentado
-- Maven como gestor de dependencias
+- REST API with Swagger/OpenAPI
+- Documented `hello-world` endpoint
+- Maven as dependency manager
 
-## Estructura del Proyecto
+## Project Structure
 
 ```
 src/
@@ -23,35 +23,43 @@ src/
 └── test/java/com/example/springtemplate/
 ```
 
-## Requisitos
+## Requirements
 
-- Java 17 o superior
-- Maven 3.6 o superior
+- Java 25 or higher
+- Maven 3.6 or higher
 
-## Compilar el Proyecto
+## Environment Variables
+
+This project uses a `.env` file for configuration. Create a `.env` file in the root directory of the project with the following (or desired) variables:
+
+```env
+PORT=8080
+```
+
+## Compile the Project
 
 ```bash
 mvn clean compile
 ```
 
-## Ejecutar el Proyecto
+## Run the Project
 
 ```bash
 mvn spring-boot:run
 ```
 
-El servidor estará disponible en: `http://localhost:8080`
+The server will be available at: `http://localhost:${PORT}` (Default: 8080)
 
 ## API Documentation
 
-Accede a la documentación interactiva de Swagger en:
+Access the interactive Swagger documentation at:
 ```
-http://localhost:8080/swagger-ui.html
+http://localhost:${PORT}/swagger-ui.html
 ```
 
-O visualiza el JSON de OpenAPI en:
+Or view the OpenAPI JSON at:
 ```
-http://localhost:8080/v3/api-docs
+http://localhost:${PORT}/v3/api-docs
 ```
 
 ## Endpoints
@@ -59,23 +67,23 @@ http://localhost:8080/v3/api-docs
 ### Hello World
 
 - **GET** `/api/hello-world`
-- Descripción: Retorna un mensaje de saludo
-- Respuesta:
+- Description: Returns a greeting message
+- Response:
   ```json
   {
     "message": "Hello World"
   }
   ```
 
-## Build para Producción
+## Production Build
 
 ```bash
 mvn clean package
 ```
 
-El archivo JAR se encontrará en `target/spring-template-1.0.0.jar`
+The JAR file will be located at `target/spring-template-1.0.0.jar`
 
-## Ejecutar el JAR
+## Run the JAR
 
 ```bash
 java -jar target/spring-template-1.0.0.jar
